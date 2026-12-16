@@ -1,4 +1,4 @@
-﻿import "server-only";
+import "server-only";
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
   analysisResultSchema,
@@ -53,7 +53,16 @@ let client: GoogleGenAI | null = null;
 function getClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new AiConfigurationError();
-  client ??= new GoogleGenAI({ apiKey });
+  client ??= new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      retryOptions: {
+        // Total attempts includes the original request: 2 means one retry.
+        // The pinned SDK retries transient HTTP statuses including 503 with backoff.
+        attempts: 2,
+      },
+    },
+  });
   return client;
 }
 

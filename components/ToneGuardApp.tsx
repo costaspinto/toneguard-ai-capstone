@@ -176,7 +176,7 @@ export function ToneGuardApp() {
     setResult(null);
     setActiveVariant("recommended");
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 50_000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 75_000);
 
     try {
       const response = await fetch("/api/analyze", {
