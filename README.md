@@ -244,3 +244,14 @@ Suggested next release: add authentication, user-configurable retention, a persi
 | Testing | Schema tests and component interaction/accessibility tests |
 | Production readiness | Vercel instructions, environment validation, security headers, health endpoint, logs and rollback guide |
 | Documentation | Architecture, setup, API, security, known limitations and checklist |
+## Local environment setup
+
+1. Copy `.env.example` to `.env.local`.
+2. Replace the placeholders in `.env.local` with your own credentials and configuration values.
+3. Keep `.env.local` private. Commit `.env.example` only; never commit `.env.local`.
+
+PowerShell command:
+
+```powershell
+Copy-Item .env.example .env.local
+```

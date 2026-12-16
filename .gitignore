@@ -45,3 +45,7 @@ test-results/
 *.key
 id_rsa
 id_ed25519
+# Local environment files
+# Dependencies and generated output
+*.tsbuildinfo
+# Local backups and private keys
