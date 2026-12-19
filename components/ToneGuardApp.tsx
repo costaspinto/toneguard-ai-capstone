@@ -12,6 +12,10 @@ import {
   FileText,
   Gauge,
   Lightbulb,
+  Linkedin,
+  Github,
+  ArrowUpRight,
+  UserRound,
   LockKeyhole,
   MessageCircle,
   MessageSquareText,
@@ -272,6 +276,7 @@ export function ToneGuardApp() {
         <a className="side-link side-link-active" href="#workspace"><MessageSquareText size={17} /> Message review</a>
         <a className="side-link" href="#examples"><FileText size={17} /> Quick examples</a>
         <a className="side-link" href="#how-it-works"><Lightbulb size={17} /> How it works</a>
+        <a className="side-link" href="#about-creator"><UserRound size={17} /> About the creator</a>
 
         <div className="sidebar-bottom">
           <div className="privacy-card">
@@ -384,6 +389,53 @@ export function ToneGuardApp() {
 
           <section className="how-section" id="how-it-works"><div className="section-kicker">BUILT FOR BETTER COMMUNICATION</div><h2>Thoughtful feedback. Not just a grammar check.</h2><div className="how-grid"><div><span>01</span><strong>Read the room</strong><p>Audience, channel and intent help the AI assess the message in context.</p></div><div><span>02</span><strong>Spot the friction</strong><p>See where wording may feel abrupt, vague, defensive or overly soft.</p></div><div><span>03</span><strong>Choose your voice</strong><p>Compare a recommended rewrite with warmer, shorter and more assertive options.</p></div></div></section>
 
+          <section className="about-section" id="about-creator" aria-labelledby="about-creator-title">
+            <div className="about-abstract" aria-hidden="true">
+              <span className="about-word about-word-one">CLARITY</span>
+              <span className="about-word about-word-two">CONTEXT</span>
+              <span className="about-word about-word-three">INTENT</span>
+              <span className="about-word about-word-four">EMPATHY</span>
+              <span className="about-orbit about-orbit-one" />
+              <span className="about-orbit about-orbit-two" />
+            </div>
+            <div className="about-inner">
+              <div className="about-copy">
+                <div className="about-eyebrow"><span className="about-eyebrow-dot" /> THE THINKING BEHIND TONEGUARD</div>
+                <h2 id="about-creator-title">Better words can change the way work feels.</h2>
+                <p className="about-lead">ToneGuard started with a simple belief: useful AI should help people communicate with more clarity and care, without taking away their voice.</p>
+                <p className="about-description">I built this project to explore practical AI, thoughtful product design, and the everyday moments where a clearer message can make a real difference.</p>
+                <div className="about-tags">
+                  <span>Applied AI</span>
+                  <span>Product thinking</span>
+                  <span>Human communication</span>
+                </div>
+              </div>
+              <aside className="about-profile" aria-label="Creator profile">
+                <div className="about-profile-top">
+                  <div className="about-avatar">CP</div>
+                  <span className="about-creator-label">CREATOR AND BUILDER</span>
+                </div>
+                <h3>Costas Pinto</h3>
+                <p className="about-role">AI and Software Builder</p>
+                <div className="about-profile-rule" />
+                <a className="about-linkedin" href="https://www.linkedin.com/in/costaspinto/" target="_blank" rel="noopener noreferrer">
+                  <Linkedin size={17} aria-hidden="true" />
+                  <span>Connect on LinkedIn</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <a className="about-github" href="https://github.com/costaspinto" target="_blank" rel="noopener noreferrer">
+                  <Github size={17} aria-hidden="true" />
+                  <span>Explore my GitHub</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <p className="about-profile-note">Building useful technology with a human point of view.</p>
+              </aside>
+            </div>
+            <div className="about-bottom-line">
+              <span>MADE TO SUPPORT CLEARER COMMUNICATION</span>
+              <span>PEOPLE FIRST. TECHNOLOGY WITH PURPOSE.</span>
+            </div>
+          </section>
           <footer className="page-footer"><span>(c) {new Date().getFullYear()} ToneGuard AI</span><span><LockKeyhole size={12} /> No account required | No review history stored</span><span>Built for clear, human communication.</span></footer>
         </div>
       </section>

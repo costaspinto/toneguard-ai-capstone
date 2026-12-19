@@ -518,3 +518,84 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* Creator section: abstract typography and editorial profile panel. */
+.about-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 44px;
+  padding: clamp(28px, 4.5vw, 58px);
+  border: 1px solid rgba(170, 190, 255, .18);
+  border-radius: 26px;
+  color: #f7f8ff;
+  background: linear-gradient(125deg, #101a33 0%, #1c2b50 48%, #12434b 100%);
+  box-shadow: 0 24px 65px rgba(22, 31, 68, .15);
+}
+.about-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image: linear-gradient(rgba(255,255,255,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.11) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(110deg, transparent 3%, #000 45%, #000 100%);
+}
+.about-section::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 520px;
+  height: 520px;
+  right: -160px;
+  top: -240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 88, 226, .30), rgba(32, 172, 176, .10) 45%, transparent 70%);
+  pointer-events: none;
+}
+.about-abstract { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.about-word { position: absolute; color: rgba(255,255,255,.045); font-weight: 900; line-height: .85; letter-spacing: .12em; white-space: nowrap; user-select: none; }
+.about-word-one { top: 12%; right: -5%; font-size: clamp(54px, 9vw, 132px); transform: rotate(-9deg); }
+.about-word-two { bottom: 13%; left: 28%; font-size: clamp(38px, 6vw, 88px); transform: rotate(7deg); }
+.about-word-three { top: 56%; left: -4%; font-size: clamp(30px, 4.5vw, 66px); transform: rotate(-90deg); transform-origin: left top; }
+.about-word-four { top: 5%; left: 36%; font-size: clamp(22px, 3vw, 42px); letter-spacing: .22em; }
+.about-orbit { position: absolute; display: block; border: 1px solid rgba(143, 210, 222, .16); border-radius: 50%; }
+.about-orbit-one { width: 340px; height: 340px; right: 7%; bottom: -245px; }
+.about-orbit-two { width: 470px; height: 470px; right: 1%; bottom: -310px; }
+.about-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 310px); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.about-copy { max-width: 690px; }
+.about-eyebrow { display: flex; align-items: center; gap: 9px; color: #b9c7ff; font-size: 9px; font-weight: 800; letter-spacing: 1.7px; }
+.about-eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #54d7c8; box-shadow: 0 0 0 5px rgba(84,215,200,.12); }
+.about-copy h2 { max-width: 620px; margin: 18px 0 15px; color: #fff; font-size: clamp(27px, 3.6vw, 43px); line-height: 1.12; letter-spacing: -1.5px; font-weight: 800; }
+.about-lead { max-width: 620px; margin: 0; color: rgba(238,243,255,.88); font-size: 14px; line-height: 1.85; }
+.about-description { max-width: 590px; margin: 13px 0 0; color: rgba(212,224,246,.68); font-size: 11px; line-height: 1.85; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.about-tags span { padding: 7px 11px; border: 1px solid rgba(220,232,255,.18); border-radius: 30px; color: rgba(240,245,255,.82); background: rgba(255,255,255,.055); font-size: 9px; font-weight: 650; letter-spacing: .2px; }
+.about-profile { padding: 23px; border: 1px solid rgba(234,242,255,.20); border-radius: 19px; background: linear-gradient(150deg, rgba(255,255,255,.13), rgba(255,255,255,.055)); box-shadow: 0 18px 48px rgba(5,12,30,.18); backdrop-filter: blur(14px); }
+.about-profile-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.about-avatar { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255,255,255,.3); border-radius: 15px; color: #fff; background: linear-gradient(135deg, #6b67ee, #159eaa); font-size: 15px; font-weight: 850; letter-spacing: -.4px; box-shadow: 0 8px 22px rgba(61,91,204,.25); }
+.about-creator-label { color: rgba(218,230,255,.68); font-size: 8px; font-weight: 800; letter-spacing: 1px; }
+.about-profile h3 { margin: 20px 0 4px; color: #fff; font-size: 21px; font-weight: 800; letter-spacing: -.5px; }
+.about-role { margin: 0; color: rgba(217,229,250,.72); font-size: 10px; }
+.about-profile-rule { height: 1px; margin: 19px 0 15px; background: rgba(230,239,255,.16); }
+.about-linkedin { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 43px; padding: 0 13px; border: 1px solid rgba(255,255,255,.7); border-radius: 11px; color: #182746; background: #f8faff; font-size: 10px; font-weight: 800; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.about-linkedin:hover { transform: translateY(-2px); background: #fff; box-shadow: 0 9px 24px rgba(4,12,32,.20); }
+.about-linkedin svg:last-child { margin-left: auto; }
+.about-github { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 41px; margin-top: 8px; padding: 0 13px; border: 1px solid rgba(234,242,255,.22); border-radius: 11px; color: rgba(244,248,255,.92); background: rgba(255,255,255,.055); font-size: 10px; font-weight: 750; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+.about-github:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); border-color: rgba(234,242,255,.42); }
+.about-github svg:last-child { margin-left: auto; }
+.about-profile-note { margin: 13px 0 0; color: rgba(211,225,249,.57); font-size: 9px; line-height: 1.65; text-align: center; }
+.about-bottom-line { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 14px; margin-top: 35px; padding-top: 15px; border-top: 1px solid rgba(228,238,255,.15); color: rgba(212,226,250,.55); font-size: 8px; font-weight: 750; letter-spacing: 1.15px; }
+@media (max-width: 760px) {
+  .about-section { margin-top: 32px; padding: 27px 21px; border-radius: 20px; }
+  .about-inner { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .about-copy h2 { font-size: 30px; }
+  .about-profile { max-width: none; }
+  .about-bottom-line { flex-direction: column; gap: 7px; margin-top: 24px; }
+  .about-word-one { top: 18%; right: -20%; }
+  .about-word-three { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-linkedin { transition: none; }
+}
