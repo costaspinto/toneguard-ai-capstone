@@ -1,4 +1,4 @@
-﻿import { randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
   analyzeMessage,
@@ -144,7 +144,7 @@ export async function POST(request: NextRequest) {
       return jsonError(
         503,
         "AI_NOT_CONFIGURED",
-        "AI analysis is not configured yet. Add a Gemini API key to the server environment.",
+        "AI analysis is not configured yet. Add the API key for the selected provider to the server environment.",
         requestId,
       );
     }

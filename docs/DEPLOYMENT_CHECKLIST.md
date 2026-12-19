@@ -1,5 +1,14 @@
 # Production deployment checklist
 
+## OpenRouter configuration
+
+- [ ] `AI_PROVIDER=openrouter` is set in the hosting environment.
+- [ ] `OPENROUTER_API_KEY` is stored as a server-side secret, never in source control or browser code.
+- [ ] `OPENROUTER_MODEL=mistralai/mistral-5-nano` is configured.
+- [ ] `OPENROUTER_FALLBACK_MODELS=openai/gpt-oss-120b` is configured.
+- [ ] OpenRouter account credits and usage limits are reviewed.
+- [ ] Provider privacy and data-retention settings are reviewed before processing workplace messages.
+- [ ] The response model and provider metadata are reviewed in OpenRouter usage logs.
 ## Before deployment
 
 - [ ] `npm ci` completes from a clean checkout after `package-lock.json` is committed.

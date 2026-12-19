@@ -219,7 +219,7 @@ export function ToneGuardApp() {
   function downloadReview() {
     if (!result) return;
     const content = [
-      "TONEGUARD AI — MESSAGE REVIEW",
+      "TONEGUARD AI - MESSAGE REVIEW",
       "",
       `Detected tone: ${prettyTone(result.detectedTone)}`,
       `Overall score: ${result.overallScore}/100`,
@@ -277,7 +277,7 @@ export function ToneGuardApp() {
           <div className="privacy-card">
             <div className="privacy-icon"><LockKeyhole size={16} /></div>
             <strong>No review history stored.</strong>
-            <p>ToneGuard does not store review history. Draft text is sent to Google Gemini for AI processing.</p>
+            <p>ToneGuard does not store review history. Draft text is sent to your configured AI provider for processing.</p>
           </div>
           <div className="sidebar-foot"><span className="status-dot" /> AI review workspace <span className="version-label">BETA</span></div>
         </div>
@@ -286,7 +286,7 @@ export function ToneGuardApp() {
       <section className="main-area" id="workspace">
         <header className="topbar">
           <div className="breadcrumb"><span>Workspace</span><span className="crumb-slash">/</span><strong>Message review</strong></div>
-          <div className="topbar-right"><span className="secure-indicator"><span className="status-dot" /> Protected API</span><span className="topbar-divider" /><div className="avatar" aria-label="Guest user">G</div></div>
+          <div className="topbar-right"><span className="secure-indicator"><span className="status-dot" /> Protected AI API</span><span className="topbar-divider" /><div className="avatar" aria-label="Guest user">G</div></div>
         </header>
 
         <div className="content-wrap">
@@ -296,7 +296,7 @@ export function ToneGuardApp() {
               <h1>Say it better, <span>before you send it.</span></h1>
               <p>Get a clear read on how your message may land. Then make it sound like you, at your best.</p>
             </div>
-            <div className="heading-note"><span className="heading-note-icon"><Gauge size={17} /></span><span><strong>Context-aware review</strong><small>Meaning over sentiment</small></span></div>
+            <div className="heading-note"><span className="heading-note-icon"><Gauge size={17} /></span><span><strong>Context-aware review</strong><small>Context over keywords</small></span></div>
           </div>
 
           <div className="workspace-grid">
@@ -318,7 +318,7 @@ export function ToneGuardApp() {
                   spellCheck
                   aria-describedby="message-help message-count"
                 />
-                <div className="message-footer"><span id="message-help">Your meaning stays intact. We improve how it comes across.</span><span id="message-count" className={message.length > 5600 ? "count-warning" : ""}>{wordCount} words · {message.length.toLocaleString()} / 6,000</span></div>
+                <div className="message-footer"><span id="message-help">Your meaning stays intact. We improve how it comes across.</span><span id="message-count" className={message.length > 5600 ? "count-warning" : ""}>{wordCount} words | {message.length.toLocaleString()} / 6,000</span></div>
               </div>
 
               <div className="field-divider" />
@@ -337,11 +337,11 @@ export function ToneGuardApp() {
               <button className="analyze-button" type="button" onClick={analyze} disabled={isAnalyzing || message.trim().length < 3}>
                 {isAnalyzing ? <><span className="spinner" /> Reviewing your message...</> : <><WandSparkles size={17} /> Analyze my message <ArrowRight size={17} /></>}
               </button>
-              <div className="button-footnote"><LockKeyhole size={12} /> Not stored by ToneGuard · processed by Google Gemini</div>
+              <div className="button-footnote"><LockKeyhole size={12} /> Not stored by ToneGuard | sent to your configured AI provider</div>
             </section>
 
             <section className="results-column" aria-label="AI review results" aria-live="polite">
-              {!result && !isAnalyzing && <div className="empty-state panel-card"><div className="empty-illustration"><div className="empty-orbit orbit-one" /><div className="empty-orbit orbit-two" /><div className="empty-icon"><MessageCircle size={25} /></div><span className="spark spark-one">✳</span><span className="spark spark-two">✦</span></div><div className="empty-eyebrow">YOUR REVIEW WILL APPEAR HERE</div><h2>A clearer message starts here.</h2><p>We look at tone, clarity, empathy and confidence — with the reader and situation in mind.</p><div className="empty-checks"><span><Check size={14} /> Tone breakdown</span><span><Check size={14} /> Risk signals</span><span><Check size={14} /> Ready-to-use rewrites</span></div></div>}
+              {!result && !isAnalyzing && <div className="empty-state panel-card"><div className="empty-illustration"><div className="empty-orbit orbit-one" /><div className="empty-orbit orbit-two" /><div className="empty-icon"><MessageCircle size={25} /></div><span className="spark spark-one" aria-hidden="true" /><span className="spark spark-two" aria-hidden="true" /></div><div className="empty-eyebrow">YOUR REVIEW WILL APPEAR HERE</div><h2>A clearer message starts here.</h2><p>We look at tone, clarity, empathy and confidence - with the reader and situation in mind.</p><div className="empty-checks"><span><Check size={14} /> Tone breakdown</span><span><Check size={14} /> Risk signals</span><span><Check size={14} /> Ready-to-use rewrites</span></div></div>}
 
               {isAnalyzing && <div className="loading-state panel-card"><div className="loading-icon"><Sparkles size={22} /></div><div className="loading-title">Reading between the lines<span className="loading-dots">...</span></div><p>Checking tone, context and how the message may be received.</p><div className="loading-bar"><span /></div><div className="loading-steps"><span className="step-done"><Check size={12} /> Context received</span><span className="step-active"><span className="mini-pulse" /> Reviewing language</span><span>Preparing suggestions</span></div></div>}
 
@@ -384,7 +384,7 @@ export function ToneGuardApp() {
 
           <section className="how-section" id="how-it-works"><div className="section-kicker">BUILT FOR BETTER COMMUNICATION</div><h2>Thoughtful feedback. Not just a grammar check.</h2><div className="how-grid"><div><span>01</span><strong>Read the room</strong><p>Audience, channel and intent help the AI assess the message in context.</p></div><div><span>02</span><strong>Spot the friction</strong><p>See where wording may feel abrupt, vague, defensive or overly soft.</p></div><div><span>03</span><strong>Choose your voice</strong><p>Compare a recommended rewrite with warmer, shorter and more assertive options.</p></div></div></section>
 
-          <footer className="page-footer"><span>© {new Date().getFullYear()} ToneGuard AI</span><span><LockKeyhole size={12} /> No account required · No review history stored</span><span>Built for clear, human communication.</span></footer>
+          <footer className="page-footer"><span>(c) {new Date().getFullYear()} ToneGuard AI</span><span><LockKeyhole size={12} /> No account required | No review history stored</span><span>Built for clear, human communication.</span></footer>
         </div>
       </section>
     </main>
