@@ -59,13 +59,9 @@ function getClient(): GoogleGenAI {
     apiVersion: "v1beta",
     httpOptions: {
       retryOptions: {
-        // Total attempts includes the original request: 2 means one retry.
-        // SDK 3.11.1 applies the timeout separately to each attempt.
-        attempts: 2,
-        initialDelay: 1,
-        maxDelay: 2,
-        expBase: 2,
-        jitter: 1,
+        // One longer attempt avoids repeating the same upstream deadline and
+        // consuming the full Vercel/browser request budget twice.
+        attempts: 1,
       },
     },
   });
@@ -134,12 +130,12 @@ function isTimeoutFailure(error: unknown): boolean {
 }
 
 function getTimeoutMs(): number {
-  // 30 seconds per attempt x 2 attempts + a short backoff fits within the
-  // 75-second browser deadline and 90-second Vercel function limit.
-  const configured = Number.parseInt(process.env.AI_REQUEST_TIMEOUT_MS || "30000", 10);
+  // One 70-second provider attempt fits inside the 82-second browser budget
+  // and the route's 90-second Vercel execution limit.
+  const configured = Number.parseInt(process.env.AI_REQUEST_TIMEOUT_MS || "70000", 10);
   return Number.isFinite(configured)
-    ? Math.min(Math.max(configured, 5000), 30000)
-    : 30000;
+    ? Math.min(Math.max(configured, 5000), 70000)
+    : 70000;
 }
 
 export async function analyzeMessage(input: AnalysisRequest): Promise<AnalysisResult> {

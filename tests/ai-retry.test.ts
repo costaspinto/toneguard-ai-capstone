@@ -52,8 +52,8 @@ describe("Gemini retry and timeout configuration", () => {
   beforeEach(() => {
     vi.stubEnv("GEMINI_API_KEY", "unit-test-key");
     vi.stubEnv("GEMINI_MODEL", "gemini-3.5-flash-lite");
-    // Deliberately test that a stale 60-second Vercel value is capped at 30 seconds.
-    vi.stubEnv("AI_REQUEST_TIMEOUT_MS", "60000");
+    // Deliberately test that an over-limit value is capped at 70 seconds.
+    vi.stubEnv("AI_REQUEST_TIMEOUT_MS", "90000");
     generateContent.mockReset();
     constructorOptions.mockClear();
   });
@@ -62,7 +62,7 @@ describe("Gemini retry and timeout configuration", () => {
     vi.unstubAllEnvs();
   });
 
-  it("uses the compatible API version, bounded retries and a 30-second per-attempt timeout", async () => {
+  it("uses one bounded attempt and a 70-second provider timeout", async () => {
     generateContent.mockResolvedValue({ text: JSON.stringify(validResult) });
 
     const result = await analyzeMessage(request);
@@ -72,36 +72,30 @@ describe("Gemini retry and timeout configuration", () => {
       apiKey: "unit-test-key",
       apiVersion: "v1beta",
       httpOptions: {
-        retryOptions: {
-          attempts: 2,
-          initialDelay: 1,
-          maxDelay: 2,
-          expBase: 2,
-          jitter: 1,
-        },
+        retryOptions: { attempts: 1 },
       },
     });
     expect(generateContent).toHaveBeenCalledWith(
       expect.objectContaining({
         model: "gemini-3.5-flash-lite",
         config: expect.objectContaining({
-          httpOptions: expect.objectContaining({ timeout: 30000 }),
+          httpOptions: expect.objectContaining({ timeout: 70000 }),
         }),
       }),
     );
   });
 
-  it("preserves safe status metadata when Gemini still returns 503", async () => {
+  it("preserves safe status metadata when Gemini returns DEADLINE_EXCEEDED", async () => {
     const providerError = Object.assign(
-      new Error(JSON.stringify({ error: { status: "UNAVAILABLE" } })),
-      { name: "ApiError", status: 503 },
+      new Error(JSON.stringify({ error: { status: "DEADLINE_EXCEEDED" } })),
+      { name: "ApiError", status: 504 },
     );
     generateContent.mockRejectedValue(providerError);
 
     await expect(analyzeMessage(request)).rejects.toMatchObject({
       name: "AiProviderError",
-      providerStatus: 503,
-      providerCode: "UNAVAILABLE",
+      providerStatus: 504,
+      providerCode: "DEADLINE_EXCEEDED",
     });
   });
 });
