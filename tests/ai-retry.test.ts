@@ -48,19 +48,21 @@ const validResult = {
   audienceFit: "good_fit",
 };
 
-describe("Gemini transient 503 handling", () => {
+describe("Gemini retry and timeout configuration", () => {
   beforeEach(() => {
     vi.stubEnv("GEMINI_API_KEY", "unit-test-key");
-    vi.stubEnv("GEMINI_MODEL", "gemini-3.8-flash");
+    vi.stubEnv("GEMINI_MODEL", "gemini-3.5-flash-lite");
+    // Deliberately test that a stale 60-second Vercel value is capped at 30 seconds.
     vi.stubEnv("AI_REQUEST_TIMEOUT_MS", "60000");
     generateContent.mockReset();
+    constructorOptions.mockClear();
   });
 
   afterEach(() => {
     vi.unstubAllEnvs();
   });
 
-  it("configures one bounded SDK retry and returns validated analysis", async () => {
+  it("uses the compatible API version, bounded retries and a 30-second per-attempt timeout", async () => {
     generateContent.mockResolvedValue({ text: JSON.stringify(validResult) });
 
     const result = await analyzeMessage(request);
@@ -68,12 +70,22 @@ describe("Gemini transient 503 handling", () => {
     expect(result).toEqual(validResult);
     expect(constructorOptions).toHaveBeenCalledWith({
       apiKey: "unit-test-key",
-      httpOptions: { retryOptions: { attempts: 2 } },
+      apiVersion: "v1beta",
+      httpOptions: {
+        retryOptions: {
+          attempts: 2,
+          initialDelay: 1,
+          maxDelay: 2,
+          expBase: 2,
+          jitter: 1,
+        },
+      },
     });
     expect(generateContent).toHaveBeenCalledWith(
       expect.objectContaining({
+        model: "gemini-3.5-flash-lite",
         config: expect.objectContaining({
-          httpOptions: expect.objectContaining({ timeout: 60000 }),
+          httpOptions: expect.objectContaining({ timeout: 30000 }),
         }),
       }),
     );

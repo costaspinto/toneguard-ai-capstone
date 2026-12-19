@@ -55,11 +55,17 @@ function getClient(): GoogleGenAI {
   if (!apiKey) throw new AiConfigurationError();
   client ??= new GoogleGenAI({
     apiKey,
+    // Preserve the existing Gemini Developer API endpoint when upgrading SDK major versions.
+    apiVersion: "v1beta",
     httpOptions: {
       retryOptions: {
         // Total attempts includes the original request: 2 means one retry.
-        // The pinned SDK retries transient HTTP statuses including 503 with backoff.
+        // SDK 3.11.1 applies the timeout separately to each attempt.
         attempts: 2,
+        initialDelay: 1,
+        maxDelay: 2,
+        expBase: 2,
+        jitter: 1,
       },
     },
   });
@@ -128,15 +134,17 @@ function isTimeoutFailure(error: unknown): boolean {
 }
 
 function getTimeoutMs(): number {
-  const configured = Number.parseInt(process.env.AI_REQUEST_TIMEOUT_MS || "60000", 10);
+  // 30 seconds per attempt x 2 attempts + a short backoff fits within the
+  // 75-second browser deadline and 90-second Vercel function limit.
+  const configured = Number.parseInt(process.env.AI_REQUEST_TIMEOUT_MS || "30000", 10);
   return Number.isFinite(configured)
-    ? Math.min(Math.max(configured, 5000), 60000)
-    : 60000;
+    ? Math.min(Math.max(configured, 5000), 30000)
+    : 30000;
 }
 
 export async function analyzeMessage(input: AnalysisRequest): Promise<AnalysisResult> {
   const ai = getClient();
-  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const timeoutMs = getTimeoutMs();
 
   try {
